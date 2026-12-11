@@ -6,19 +6,31 @@
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "docker:up": "docker compose -f docker-compose.dev.yml up -d",
+    "docker:down": "docker compose -f docker-compose.dev.yml down",
+    "docker:ps": "docker compose -f docker-compose.dev.yml ps",
+    "typeorm": "typeorm-ts-node-commonjs -d src/config/data-source.ts",
+    "migration:generate": "pnpm typeorm migration:generate",
+    "migration:run": "pnpm typeorm migration:run",
+    "migration:revert": "pnpm typeorm migration:revert",
+    "seed:super-admin": "ts-node --transpile-only src/seeds/createSuperAdmin.ts",
+    "seed:super-admin:prod": "node dist/seeds/createSuperAdmin.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.28.2",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
     "mysql2": "^3.26.1",
+    "nodemailer": "^10.6.6",
     "pino": "^10.4.0",
     "reflect-metadata": "^0.2.2",
     "tsyringe": "^4.10.0",
@@ -26,10 +38,13 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
     "@types/cookie-parser": "^1.4.10",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^22.20.7",
+    "@types/nodemailer": "^8.0.2",
     "pino-pretty": "^13.2.0",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.9.3"

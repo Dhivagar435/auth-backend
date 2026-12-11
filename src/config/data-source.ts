@@ -1,0 +1,20 @@
+import "reflect-metadata";
+import { DataSource } from "typeorm";
+import { env } from "./env";
+
+export const AppDataSource = new DataSource({
+  type: "mysql",
+  host: env.DB_HOST,
+  port: env.DB_PORT,
+  username: env.DB_USER,
+  password: env.DB_PASSWORD,
+  database: env.DB_NAME,
+  entities: [__dirname + "/../modules/**/*.entity.{ts,js}"],
+  migrations: [__dirname + "/../migrations/*.{ts,js}"],
+  synchronize: false, // never true in a production template, we use migrations
+  logging: env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
+  extra: {
+    connectionLimit: 10,
+    ...(env.NODE_ENV === "development" && { allowPublicKeyRetrieval: true }),
+  },
+});
