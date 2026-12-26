@@ -6,10 +6,10 @@ import { container } from "tsyringe";
 import { AppDataSource } from "../config/data-source";
 import { env } from "../config/env";
 import { logger } from "../config/logger";
-import { User } from "../modules/user/user.entity";
 import { Role } from "../common/enums/role.enum";
 import { EmailService } from "../common/email/email.service";
 import { EmailTemplate } from "../common/email/templates/account-created.template";
+import { User } from "../modules/user/entity/user.entity";
 
 async function run() {
   await AppDataSource.initialize();

@@ -9,6 +9,7 @@ import {
   notFoundHandler,
   errorHandler,
 } from "./common/middlewares/error.middleware";
+import authRoutes from "./modules/auth/routes/auth.routes";
 
 export const app = express();
 
@@ -31,5 +32,6 @@ app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 
 app.use("/health", healthRoutes);
+app.use("/v1/auth", authRoutes); 
 app.use(notFoundHandler);
 app.use(errorHandler);

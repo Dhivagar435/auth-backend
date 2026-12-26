@@ -18,6 +18,22 @@ export const errorHandler = (err: unknown, req: Request, res: Response, _next: N
     });
   }
 
+  if (err instanceof SyntaxError && "body" in err) {
+  return res.status(400).json({
+    success: false,
+    code: "INVALID_JSON",
+    message: "Request body is not valid JSON",
+  });
+}
+
+if (err instanceof Error && "type" in err && err.type === "entity.too.large") {
+  return res.status(413).json({
+    success: false,
+    code: "PAYLOAD_TOO_LARGE",
+    message: "Request body is too large",
+  });
+}
+
   if (err instanceof AppError) {
     return res.status(err.statusCode).json({
       success: false,
